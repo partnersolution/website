@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Il nuovo sito Partner Solution</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Varela+Round&display=swap">
+<style>
+/* Layout: documento a colonna di lettura (68ch) con le schermate che escono a tutta larghezza del contenitore.
+   Tema scuro voluto, lo stesso linguaggio del sito che presenta. */
+:root {
+  --bg: #0E0F12; --panel: #16181D; --panel-2: #1C1F25; --line: rgba(255,255,255,.1); --line-2: rgba(255,255,255,.2);
+  --fg: #F3F1EA; --muted: #A9A79F; --dim: #75736C; --y: #FECA16; --y-soft: rgba(254,202,22,.12);
+  --f-display: "Varela Round", "Nunito", system-ui, sans-serif; --f-text: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 400 17px/1.65 var(--f-text); -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: var(--y); }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 400; margin: 0; letter-spacing: -.02em; text-wrap: balance; }
+p { margin: 0; }
+.doc { max-width: 1120px; margin: 0 auto; padding-block: 56px 96px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 88px; }
+.read { max-width: 68ch; }
+.eyebrow { font-weight: 800; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--y); }
+.lead { color: var(--muted); font-size: 1.15rem; }
+
+/* apertura */
+.cover { display: grid; gap: 22px; }
+.cover h1 { font-size: clamp(2.6rem, 1.6rem + 4.2vw, 5.2rem); line-height: 1; }
+.cover h1 mark { background: none; color: var(--y); }
+.meta { display: flex; flex-wrap: wrap; gap: 10px 28px; color: var(--muted); font-size: .92rem; }
+.meta b { color: var(--fg); font-weight: 800; }
+.toc { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 10px; }
+.toc a { display: grid; gap: 4px; padding: 18px 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); text-decoration: none; transition: border-color .25s, transform .3s; }
+.toc a:hover { border-color: var(--y); transform: translateY(-2px); }
+.toc span { font-weight: 900; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--y); }
+.toc b { font-family: var(--f-display); font-weight: 400; font-size: 1.25rem; }
+.toc small { color: var(--muted); font-size: .88rem; }
+.note { padding: 14px 18px; border-radius: 14px; border: 1px dashed rgba(254,202,22,.45); background: var(--y-soft); color: var(--fg); font-size: .95rem; }
+
+/* parti */
+.part { display: grid; gap: 40px; }
+.part > header { display: grid; gap: 12px; padding-top: 28px; border-top: 1px solid var(--line); }
+.part > header h2 { font-size: clamp(2rem, 1.4rem + 2.2vw, 3.2rem); line-height: 1.05; }
+.sub { display: grid; gap: 18px; }
+.sub h3 { font-size: 1.6rem; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.card { padding: 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel); display: grid; gap: 8px; align-content: start; }
+.card b { font-family: var(--f-display); font-weight: 400; font-size: 1.2rem; line-height: 1.25; }
+.card p { color: var(--muted); font-size: .95rem; }
+.card--y { border-color: rgba(254,202,22,.4); background: linear-gradient(160deg, rgba(254,202,22,.12), var(--panel) 70%); }
+
+.idea { padding: clamp(24px, 4vw, 44px); border-radius: 24px; border: 1px solid rgba(254,202,22,.4); background: linear-gradient(160deg, rgba(254,202,22,.14), var(--panel) 65%); display: grid; gap: 16px; }
+.idea q { font-family: var(--f-display); font-size: clamp(1.7rem, 1.2rem + 2vw, 2.8rem); line-height: 1.1; quotes: none; }
+.idea q mark { background: none; color: var(--y); }
+.idea p { color: var(--muted); max-width: 70ch; }
+
+.principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.pr { padding: 22px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel); display: grid; gap: 8px; align-content: start; }
+.pr b { font-family: var(--f-display); font-weight: 400; font-size: 1.25rem; }
+.pr p { color: var(--muted); font-size: .95rem; }
+.pr .swatches { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
+.pr .sw { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--line-2); }
+.pr .type-a { font-family: var(--f-display); font-size: 1.6rem; line-height: 1; }
+.pr .type-b { font-weight: 900; font-size: 1.1rem; line-height: 1; }
+
+.facts { display: flex; flex-wrap: wrap; gap: 14px 40px; }
+.facts div { display: grid; }
+.facts b { font: 300 2.6rem/1 var(--f-text); font-variant-numeric: tabular-nums; }
+.facts span { color: var(--muted); font-size: .88rem; }
+
+/* blocchi */
+.block { display: grid; gap: 18px; }
+.block > header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.block > header .eyebrow { color: var(--muted); }
+.block h3 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
+.shot { position: relative; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
+.shot a { display: block; }
+.shot img { width: 100%; height: auto; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.shot a:hover img { transform: scale(1.015); }
+.shot figcaption { position: absolute; right: 12px; bottom: 12px; font-size: .78rem; font-weight: 800; padding: .35em .8em; border-radius: 999px; background: rgba(14,15,18,.8); color: var(--muted); }
+.why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.why div { padding: 16px 18px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); display: grid; gap: 6px; align-content: start; }
+.why b { font-weight: 900; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--y); }
+.why p { font-size: .95rem; }
+.block--key .shot { border-color: rgba(254,202,22,.5); box-shadow: 0 30px 80px -40px rgba(254,202,22,.45); }
+.journey { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.journey div { padding: 12px; border-radius: 12px; background: var(--panel-2); border-top: 3px solid var(--y); display: grid; gap: 2px; }
+.journey b { font-size: .95rem; }
+.journey small { color: var(--muted); font-size: .78rem; font-weight: 700; }
+
+/* altre pagine */
+.pages { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.pg { border-radius: 16px; border: 1px solid var(--line); background: var(--panel); overflow: hidden; display: grid; align-content: start; }
+.pg a.thumb { display: block; aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 1px solid var(--line); }
+.pg img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.pg a.thumb:hover img { transform: scale(1.04); }
+.pg div { padding: 16px 18px 18px; display: grid; gap: 6px; }
+.pg b { font-family: var(--f-display); font-weight: 400; font-size: 1.2rem; }
+.pg p { color: var(--muted); font-size: .92rem; }
+
+/* domande */
+.qs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.q { padding: 20px 22px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel); display: grid; gap: 10px; align-content: start; }
+.q h3 { font-size: 1.2rem; }
+.q ul { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; color: var(--muted); font-size: .95rem; }
+.q li::marker { color: var(--y); }
+.q .for { font-size: .72rem; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.next { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.next span { padding: .5em 1em; border-radius: 999px; border: 1px solid var(--line-2); font-weight: 700; font-size: .9rem; }
+.next span:first-child { background: var(--y); color: #121212; border-color: var(--y); }
+.next i { color: var(--dim); font-style: normal; }
+.foot { color: var(--dim); font-size: .85rem; border-top: 1px solid var(--line); padding-top: 18px; }
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .why, .journey { grid-template-columns: 1fr; }
+  .shot figcaption { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+body{margin:0}
+</style>
+</head>
+<body>
+
+<main class="doc">
+
+  <!-- ================= APERTURA ================= -->
+  <section class="cover">
+    <p class="eyebrow">Proposta di restyling · bozza per il confronto · 30 novembre 2026</p>
+    <h1>Il nuovo sito <mark>Partner Solution</mark></h1>
+    <p class="lead read">L'idea dietro il nuovo sito, i blocchi che compongono le pagine e lo scopo di ciascuno. Si legge in dieci minuti; alla fine trovate le domande su cui ci serve il vostro parere.</p>
+    <div class="meta"><span>Per <b>Amministratore delegato</b> e <b>Responsabile commerciale</b></span><span>A cura di <b>Davide Ursini</b>, design e UX/UI</span></div>
+    <nav class="toc" aria-label="Indice">
+      <a href="#concetto"><span>Parte 1</span><b>Il concetto</b><small>Da dove partiamo, l'idea, i principi di design</small></a>
+      <a href="#blocchi"><span>Parte 2</span><b>I blocchi della Home</b><small>Cosa mostra ogni blocco e a cosa serve</small></a>
+      <a href="#pagine"><span>Parte 3</span><b>Le altre pagine</b><small>Un modello per ogni bisogno, in breve</small></a>
+      <a href="#parere"><span>Parte 4</span><b>Il vostro parere</b><small>Le domande per il confronto</small></a>
+    </nav>
+    <p class="note read">Le schermate vengono dalla demo navigabile: testi e numeri sono reali ma ancora da confermare. Per commentare, selezionate un punto della pagina e lasciate una nota.</p>
+  </section>
+
+  <!-- ================= PARTE 1 ================= -->
+  <section class="part" id="concetto">
+    <header>
+      <p class="eyebrow">Parte 1</p>
+      <h2>Il concetto</h2>
+    </header>
+
+    <div class="sub">
+      <h3>Da dove partiamo</h3>
+      <p class="read">Abbiamo letto tutte le circa 350 pagine del sito attuale. Il contenuto c'è ed è ricco, ma racconta l'azienda nel modo meno efficace:</p>
+      <div class="cards">
+        <div class="card"><b>Sembriamo tre aziende</b><p>Tech, Consulenza e Academy sono tre mondi separati. Chi arriva non capisce che lavorano insieme.</p></div>
+        <div class="card"><b>I prodotti si nascondono</b><p>Business Travel, Pay by Link, CRS e GDS, TripTailor non hanno una pagina propria. Le connessioni XML sono fuori dal menu.</p></div>
+        <div class="card"><b>I numeri non tornano</b><p>15, oltre 10 o oltre 20 anni; 3.000 utenti, 1.000 clienti o 1.500 punti vendita, a seconda della pagina.</p></div>
+        <div class="card"><b>Le notizie sono ferme</b><p>Ultima news a febbraio 2025, rassegna stampa a giugno 2023. Il Gruppo Dylog Buffetti e la sede di Palermo non compaiono in Chi siamo.</p></div>
+      </div>
+    </div>
+
+    <div class="idea">
+      <p class="eyebrow">L'idea</p>
+      <q>Non vendiamo prodotti separati. <mark>Vendiamo un ecosistema.</mark></q>
+      <p>Al centro c'è SferaNET, il gestionale con cui parlano tutti gli altri. Intorno, tutto ciò che serve a un'agenzia o a un tour operator: vendere online (ALL-IN 360, R-Engine, TripTailor), i contenuti dei fornitori (Connessioni XML, CRS e GDS), gli incassi (Pay by Link), i viaggi d'affari (Business Travel), la contabilità (Exacta) e la formazione (Academy). Il sito racconta un solo interlocutore che copre l'intera giornata di lavoro del cliente.</p>
+      <p>Lo dicono i due slogan che aprono e chiudono la Home: <b>"Un solo ecosistema. Tutta la tua agenzia."</b> e <b>"Tutto ciò che serve per far viaggiare il tuo business."</b>, che riprende la frase del marchio.</p>
+    </div>
+
+    <div class="sub">
+      <h3>I principi di design</h3>
+      <div class="principles">
+        <div class="pr"><b>Il buio fa risaltare il prodotto</b><p>Fondo scuro, come lo schermo di un software di lavoro: il giallo del marchio e i pannelli dei prodotti diventano i protagonisti.</p><div class="swatches"><span class="sw" style="background:#0E0F12"></span><span class="sw" style="background:#1C1F25"></span><span class="sw" style="background:#FECA16"></span><span class="sw" style="background:#F3F1EA"></span></div></div>
+        <div class="pr"><b>La tipografia parla come il marchio</b><p>Varela Round per i titoli grandi e Nunito per i testi: gli stessi caratteri arrotondati del logo, gratuiti per il web. Il giallo è quello ufficiale #FECA16.</p><div class="swatches"><span class="type-a">Aa</span><span class="type-b">Aa</span></div></div>
+        <div class="pr"><b>Il software si vede</b><p>Ogni prodotto si presenta con un pannello che ricorda la sua schermata: una pratica confermata, un pagamento incassato. Il cliente riconosce il proprio lavoro.</p></div>
+        <div class="pr"><b>Tutto è collegato</b><p>L'idea di ecosistema diventa linguaggio visivo: la mappa con SferaNET al centro, le linee tra i pannelli, il percorso della pratica, la costellazione dello sfondo.</p></div>
+        <div class="pr"><b>Ogni animazione spiega qualcosa</b><p>Le animazioni non decorano: il binario della pratica avanza con lo scroll, i prodotti si accendono in base all'attività scelta, i contatori mostrano i numeri.</p></div>
+        <div class="pr"><b>Tecnico ma amichevole</b><p>Si parla all'agente con il "tu", con le sue parole: pratiche, preventivi, incassi, bilanci. Frasi brevi, niente gergo da software house.</p></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3>Il sito in numeri</h3>
+      <div class="facts">
+        <div><b>29</b><span>pagine nella demo</span></div>
+        <div><b>10</b><span>elementi dell'ecosistema</span></div>
+        <div><b>8</b><span>schede prodotto, 4 nuove</span></div>
+        <div><b>9</b><span>schede corso Academy</span></div>
+      </div>
+      <p class="read">La struttura completa, con tutti i collegamenti tra le pagine, è nella <a href="https://claude.ai/artifact/98m2LTReD5mYNgLmZtFeeK">mappa del sito</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= PARTE 2 ================= -->
+  <section class="part" id="blocchi">
+    <header>
+      <p class="eyebrow">Parte 2</p>
+      <h2>I blocchi della Home</h2>
+      <p class="lead read">La Home racconta l'ecosistema in sette passaggi, dal "chi siete" al "parliamone". Per ogni blocco: cosa mostra, a quale domanda del cliente risponde e perché è lì.</p>
+    </header>
+
+    <article class="block">
+      <header><span class="eyebrow">Blocco 1</span><h3>Apertura</h3></header>
+      <figure class="shot"><a href="img/01-home-hero.jpg"><img src="img/01-home-hero.jpg" alt="Apertura della Home: titolo Un solo ecosistema, tutta la tua agenzia, con il pannello SferaNET e i pannelli dei prodotti collegati" loading="lazy" width="1440" height="1000"></a><figcaption>Apri a schermo intero</figcaption></figure>
+      <div class="why">
+        <div><b>Cosa mostra</b><p>Lo slogan, una frase che elenca cosa offriamo e il pannello di SferaNET "dal vivo", collegato a Exacta, ALL-IN 360, Academy e XML.</p></div>
+        <div><b>Domanda del cliente</b><p>"Chi siete e cosa fate per me?"</p></div>
+        <div><b>Perché è qui</b><p>In cinque secondi passa il messaggio chiave: un unico interlocutore. Il pulsante principale porta alla richiesta di demo.</p></div>
+      </div>
+    </article>
+
+    <article class="block">
+      <header><span class="eyebrow">Blocco 2</span><h3>La mappa dell'ecosistema</h3></header>
+      <figure class="shot"><a href="img/02-home-ecosistema.jpg"><img src="img/02-home-ecosistema.jpg" alt="Mappa dell'ecosistema: SferaNET al centro con nove elementi intorno e la scheda di dettaglio" loading="lazy" width="1440" height="1382"></a><figcaption>Apri a schermo intero</figcaption></figure>
+      <div class="why">
+        <div><b>Cosa mostra</b><p>SferaNET al centro e i nove elementi intorno. Toccandone uno si apre la sua scheda: a cosa serve e come si collega agli altri.</p></div>
+        <div><b>Domanda del cliente</b><p>"Quali prodotti avete e come stanno insieme?"</p></div>
+        <div><b>Perché è qui</b><p>È l'immagine dell'idea: rende visibile che non si compra un software isolato ma un sistema che dialoga.</p></div>
+      </div>
+    </article>
+
+    <article class="block block--key">
+      <header><span class="eyebrow">Blocco 3 · il cuore del racconto</span><h3>Dalla richiesta al bilancio</h3></header>
+      <figure class="shot"><a href="img/03-home-flusso.jpg"><img src="img/03-home-flusso.jpg" alt="Il percorso di una pratica in sei passaggi, dalla richiesta alla contabilità, con il prodotto che gestisce ciascuno" loading="lazy" width="1440" height="936"></a><figcaption>Apri a schermo intero</figcaption></figure>
+      <div class="journey" aria-label="Il percorso della pratica">
+        <div><b>Richiesta</b><small>Mail reader · ALL-IN 360</small></div>
+        <div><b>Preventivo</b><small>SferaNET · XML</small></div>
+        <div><b>Contratto</b><small>App White Label</small></div>
+        <div><b>Pagamento</b><small>Pay by Link</small></div>
+        <div><b>Pratica e fattura</b><small>SferaNET</small></div>
+        <div><b>Contabilità</b><small>Exacta</small></div>
+      </div>
+      <div class="why">
+        <div><b>Cosa mostra</b><p>La giornata tipo di una pratica, passo per passo, con il nostro prodotto che la gestisce in ogni punto. Scorrendo la pagina l'aeroplanino avanza e accende le tappe.</p></div>
+        <div><b>Domanda del cliente</b><p>"In quali momenti del mio lavoro mi aiutate davvero?"</p></div>
+        <div><b>Perché è qui</b><p>Colloca Partner Solution nella customer journey dell'agenzia: mostra che copriamo tutto il percorso, dal primo contatto al bilancio, senza ricopiare dati.</p></div>
+      </div>
+    </article>
+
+    <article class="block">
+      <header><span class="eyebrow">Blocco 4</span><h3>Il tuo kit, in base a come lavori</h3></header>
+      <figure class="shot"><a href="img/04-home-per-chi.jpg"><img src="img/04-home-per-chi.jpg" alt="Tre schede: agenzie di viaggio, tour operator, network e business travel, ciascuna con i prodotti consigliati" loading="lazy" width="1440" height="948"></a><figcaption>Apri a schermo intero</figcaption></figure>
+      <div class="why">
+        <div><b>Cosa mostra</b><p>Tre profili (agenzia, tour operator, network e business travel) con i prodotti pensati per ciascuno.</p></div>
+        <div><b>Domanda del cliente</b><p>"Quale parte fa per me?"</p></div>
+        <div><b>Perché è qui</b><p>Dopo il quadro generale, il cliente si riconosce e trova il suo punto di ingresso. Utile anche al commerciale come traccia di proposta.</p></div>
+      </div>
+    </article>
+
+    <article class="block">
+      <header><span class="eyebrow">Blocco 5</span><h3>Exacta e Academy</h3></header>
+      <figure class="shot"><a href="img/05-home-exacta-academy.jpg"><img src="img/05-home-exacta-academy.jpg" alt="Due pannelli affiancati: i quattro servizi Exacta e il calendario dei prossimi corsi Academy" loading="lazy" width="1440" height="1103"></a><figcaption>Apri a schermo intero</figcaption></figure>
+      <div class="why">
+        <div><b>Cosa mostra</b><p>I quattro servizi di consulenza Exacta e il calendario dei prossimi corsi, con i posti disponibili.</p></div>
+        <div><b>Domanda del cliente</b><p>"Chi mi segue oltre al software?"</p></div>
+        <div><b>Perché è qui</b><p>Consulenza e formazione sono parte dell'ecosistema, non un'appendice: le persone dietro i prodotti sono un nostro punto di forza.</p></div>
+      </div>
+    </article>
+
+    <article class="block">
+      <header><span class="eyebrow">Blocco 6</span><h3>Testimonianze e fornitori</h3></header>
+      <figure class="shot"><a href="img/06-home-testimonianze.jpg"><img src="img/06-home-testimonianze.jpg" alt="Tre testimonianze di agenzie clienti e il nastro dei fornitori collegati" loading="lazy" width="1440" height="967"></a><figcaption>Apri a schermo intero</figcaption></figure>
+      <div class="why">
+        <div><b>Cosa mostra</b><p>Tre agenzie clienti raccontano la loro esperienza; sotto scorrono i nomi dei fornitori collegati (Amadeus, Trenitalia, Costa, Hotelbeds…).</p></div>
+        <div><b>Domanda del cliente</b><p>"Posso fidarmi?"</p></div>
+        <div><b>Perché è qui</b><p>La prova sociale arriva dopo la proposta: colleghi del settore e grandi nomi rassicurano prima della richiesta di contatto.</p></div>
+      </div>
+    </article>
+
+    <article class="block">
+      <header><span class="eyebrow">Blocco 7</span><h3>Chiusura e richiesta di demo</h3></header>
+      <figure class="shot"><a href="img/07-home-chiusura.jpg"><img src="img/07-home-chiusura.jpg" alt="Chiusura con lo slogan Tutto ciò che serve per far viaggiare il tuo business e il modulo di richiesta demo" loading="lazy" width="1440" height="975"></a><figcaption>Apri a schermo intero</figcaption></figure>
+      <div class="why">
+        <div><b>Cosa mostra</b><p>Lo slogan del marchio e un modulo breve: cosa interessa, nome dell'agenzia, referente, contatti.</p></div>
+        <div><b>Domanda del cliente</b><p>"Come comincio?"</p></div>
+        <div><b>Perché è qui</b><p>È l'obiettivo della pagina: trasformare l'interesse in una demo. Lo stesso modulo chiude ogni pagina del sito.</p></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================= PARTE 3 ================= -->
+  <section class="part" id="pagine">
+    <header>
+      <p class="eyebrow">Parte 3</p>
+      <h2>Le altre pagine</h2>
+      <p class="lead read">Ogni pagina nasce da un modello pensato per un bisogno preciso. Tutte chiudono con la richiesta di demo.</p>
+    </header>
+    <div class="pages">
+      <div class="pg"><a class="thumb" href="img/08-ecosistema-mappa.jpg"><img src="img/08-ecosistema-mappa.jpg" alt="Pagina Ecosistema con il filtro per tipo di attività" loading="lazy"></a><div><b>Ecosistema</b><p>La mappa completa con il filtro "Che attività hai?": scegli agenzia, tour operator o network e si accendono i prodotti pensati per te.</p></div></div>
+      <div class="pg"><a class="thumb" href="img/09-prodotto-hero.jpg"><img src="img/09-prodotto-hero.jpg" alt="Scheda prodotto SferaNET" loading="lazy"></a><div><b>Schede prodotto (8)</b><p>Un modello unico per ogni software: a cosa serve, le funzioni, come si collega al resto, le testimonianze. Nuove: Business Travel, Pay by Link, CRS e GDS, TripTailor.</p></div></div>
+      <div class="pg"><a class="thumb" href="img/11-allin360-versioni.jpg"><img src="img/11-allin360-versioni.jpg" alt="Confronto delle versioni di ALL-IN 360" loading="lazy"></a><div><b>Dettagli per prodotto</b><p>Dove serve, la scheda si arricchisce: le versioni Easy, Light e Standard di ALL-IN 360, il catalogo filtrabile dei fornitori XML, le integrazioni di SferaNET.</p></div></div>
+      <div class="pg"><a class="thumb" href="img/12-exacta-servizi.jpg"><img src="img/12-exacta-servizi.jpg" alt="Pagina Exacta con i servizi espandibili" loading="lazy"></a><div><b>Exacta</b><p>I quattro servizi di consulenza, il metodo in quattro passi e un esempio di come i costi seguono i volumi di lavoro.</p></div></div>
+      <div class="pg"><a class="thumb" href="img/13-academy-calendario.jpg"><img src="img/13-academy-calendario.jpg" alt="Pagina Academy con il prossimo corso" loading="lazy"></a><div><b>Academy</b><p>Calendario filtrabile per prodotto, posti disponibili, conto alla rovescia del prossimo corso e una scheda per ogni corso.</p></div></div>
+      <div class="pg"><a class="thumb" href="img/14-chisiamo-storia.jpg"><img src="img/14-chisiamo-storia.jpg" alt="Pagina Chi siamo con la storia aziendale" loading="lazy"></a><div><b>Chi siamo</b><p>La storia dal 2009 al 2025 che scorre in orizzontale, le due società, le sedi di Torgiano e Palermo, il Gruppo Dylog Buffetti.</p></div></div>
+      <div class="pg"><a class="thumb" href="img/15-contatti.jpg"><img src="img/15-contatti.jpg" alt="Pagina Contatti con la scelta del reparto" loading="lazy"></a><div><b>Contatti</b><p>Si sceglie con chi parlare (commerciale, assistenza, Exacta, Academy) e il modulo si adatta. News e rassegna stampa sono unite in una pagina con filtro.</p></div></div>
+      <div class="pg"><a class="thumb" href="img/16-helpcenter.jpg"><img src="img/16-helpcenter.jpg" alt="Help Center con la ricerca" loading="lazy"></a><div><b>Help Center</b><p>Per chi è già cliente: ricerca istantanea nelle guide, argomenti frequenti, canali di assistenza e download.</p></div></div>
+      <div class="pg"><a class="thumb" href="img/17-myps.jpg"><img src="img/17-myps.jpg" alt="Accesso a My PS" loading="lazy"></a><div><b>My PS</b><p>Un solo accesso all'area clienti, al posto dei due di oggi, con l'anteprima di cosa si trova dentro.</p></div></div>
+    </div>
+  </section>
+
+  <!-- ================= PARTE 4 ================= -->
+  <section class="part" id="parere">
+    <header>
+      <p class="eyebrow">Parte 4</p>
+      <h2>Su cosa ci serve il vostro parere</h2>
+      <p class="lead read">Non serve rispondere a tutto: bastano le domande su cui avete un'opinione netta.</p>
+    </header>
+    <div class="qs">
+      <div class="q"><span class="for">Il messaggio</span><h3>L'ecosistema ci rappresenta?</h3><ul><li>"Un solo ecosistema" è il modo giusto di presentarci ai clienti?</li><li>Lo slogan di apertura e quello di chiusura funzionano?</li><li>Il blocco "Dalla richiesta al bilancio" descrive bene il nostro ruolo per le agenzie?</li></ul></div>
+      <div class="q"><span class="for">L'offerta</span><h3>Priorità e posizionamento</h3><ul><li>Quali prodotti vanno messi più in evidenza nel prossimo anno?</li><li>TripTailor e R-Compositor: dove li collochiamo nell'ecosistema?</li><li>I tre profili (agenzia, tour operator, network) corrispondono ai nostri segmenti?</li></ul></div>
+      <div class="q"><span class="for">Il commerciale</span><h3>Come portiamo al contatto</h3><ul><li>La richiesta di demo è l'obiettivo principale, o servono altre azioni (preventivo, chiamata, coupon)?</li><li>Vogliamo mostrare prezzi o pacchetti, almeno indicativi?</li><li>Quali informazioni servono al commerciale nel modulo di richiesta?</li></ul></div>
+      <div class="q"><span class="for">I contenuti</span><h3>Da confermare</h3><ul><li>I numeri ufficiali: utenti, clienti, punti vendita, anno di fondazione.</li><li>Indirizzo della sede di Palermo e contatti per reparto.</li><li>Testimonianze da aggiornare e il confronto costi di Exacta, oggi solo illustrativo.</li></ul></div>
+      <div class="q"><span class="for">L'immagine</span><h3>Tono e stile</h3><ul><li>Il fondo scuro e il giallo vi sembrano Partner Solution?</li><li>Le animazioni sono giuste, troppe o troppo poche?</li><li>Il tono con il "tu" è adatto ai nostri clienti?</li></ul></div>
+    </div>
+    <div class="sub">
+      <h3>I prossimi passi</h3>
+      <div class="next"><span>Raccolta dei vostri pareri</span><i>→</i><span>Architettura informativa</span><i>→</i><span>Versione mobile</span><i>→</i><span>Contenuti definitivi</span><i>→</i><span>Sviluppo in Umbraco</span></div>
+    </div>
+  </section>
+
+  <p class="foot">Documento di lavoro · le schermate sono tratte dalla demo statica del 30 novembre 2026 e possono cambiare.</p>
+</main>
+
+</body>
+</html>
